@@ -14,6 +14,11 @@ const FEATS = {
     slug: "arms-that-cut-the-waves",
     sourceId: "Compendium.pf2e.feats.Item.6wxOKT9ApUAZMq1v",
     name: "Arms That Cut the Waves"
+  },
+  hands: {
+    slug: "hands-that-unweave-disaster",
+    sourceId: "Compendium.pf2e.feats.Item.ydE2WS8DAXLvhbDf",
+    name: "Hands That Unweave Disaster"
   }
 };
 
@@ -39,6 +44,11 @@ export function getMythicFeatChoice(check, context) {
   const options = new Set(context.options ?? []);
   const domains = context.domains ?? [];
   const action = context.action;
+  const hasAction = (...slugs) => slugs.some((slug) => action === slug ||
+    options.has(`action:${slug}`) || options.has(`self:action:slug:${slug}`));
+  const handsCheck = context.type === "skill-check" &&
+    ((hasAction("grab-an-edge") && domains.includes("acrobatics")) ||
+      hasAction("disable-device", "disable-a-device"));
   const senseMotive = action === "sense-motive" || options.has("action:sense-motive") ||
     options.has("self:action:slug:sense-motive");
   const swim = action === "swim" || options.has("action:swim") || options.has("self:action:slug:swim");
@@ -47,7 +57,8 @@ export function getMythicFeatChoice(check, context) {
   const senseCheck = senseMotive && ["skill-check", "perception-check"].includes(context.type);
   const definition = (senseCheck || perceptionInitiative) && ownsFeat(actor, FEATS.ears) ? FEATS.ears :
     swim && context.type === "skill-check" && domains.includes("athletics") &&
-    ownsFeat(actor, FEATS.arms) ? FEATS.arms : null;
+    ownsFeat(actor, FEATS.arms) ? FEATS.arms :
+    handsCheck && ownsFeat(actor, FEATS.hands) ? FEATS.hands : null;
   if (!definition || !check.modifiers.some((modifier) => modifier.type === "proficiency")) return null;
   return { actor, ...definition };
 }

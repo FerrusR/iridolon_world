@@ -2,7 +2,7 @@
   "id": "elinvale-tools",
   "title": "Elinvale tools",
   "description": "Единый модуль-контейнер для хоумбрю авторского мира (PF2e). Пак deities — пятёрка скованных богов (Темпус, Вирелла, Морана, Магнус, Лире); новые паки (предметы, монстры, журналы, макросы) добавляются сюда же.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "authors": [
     {
       "name": "Ferrus"
@@ -70,6 +70,7 @@
       "banner": "systems/pf2e/assets/compendium-banner/purple.webp",
       "ownership": {
         "PLAYER": "NONE",
+        "TRUSTED": "NONE",
         "ASSISTANT": "OWNER"
       }
     },

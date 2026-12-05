@@ -152,6 +152,62 @@ test("Swim: both action APIs recognized; only this check receives the bonus", as
     assert.equal(ctx.actor.points, 2);
   }
 });
+test("Hands: Acrobatics Grab an Edge and Disable a Device across action APIs spend 1 MP", async () => {
+  for (const [action, skill] of [
+    ["grab-an-edge", "acrobatics"],
+    ["disable-device", "thievery"],
+    ["disable-a-device", "thievery"],
+    ["disable-device", "crafting"] // Hazards may specify a different skill.
+  ]) for (const api of ["action", "self", "context"]) {
+    const option = api === "action" ? `action:${action}` : `self:action:slug:${action}`;
+    const ctx = context("skill-check", ["all", skill], api === "context" ? [] : [option]);
+    if (api === "context") ctx.action = action;
+    ctx.actor = new Actor("hands-that-unweave-disaster");
+    ctx.dc = { value: 25 };
+    driver = (dialog) => { select(dialog); dialog.submit(); };
+    const result = await Check.roll(new CheckModifier(0), ctx);
+    assert.equal(result.modifier, 15);
+    assert.equal(ctx.actor.points, 2);
+    assert.deepEqual(result.context.dc, { value: 25 });
+    assert.ok(ctx.options.has("elinvale-tools:mythic-feat:hands-that-unweave-disaster"));
+  }
+});
+test("Hands: Reflex Grab an Edge, unrelated checks and rerolls get no toggle", () => {
+  for (const [type, skill, action, reroll] of [
+    ["saving-throw", "reflex", "grab-an-edge"],
+    ["skill-check", "athletics", "grab-an-edge"],
+    ["skill-check", "acrobatics", "balance"],
+    ["skill-check", "thievery", "pick-a-lock"],
+    ["skill-check", "thievery", "steal"],
+    ["skill-check", "thievery", null],
+    ["skill-check", "thievery", "disable-device", true]
+  ]) {
+    const ctx = context(type, [skill], action ? [`action:${action}`] : []);
+    ctx.actor = new Actor("hands-that-unweave-disaster");
+    ctx.isReroll = reroll;
+    assert.equal(getMythicFeatChoice(new CheckModifier(), ctx), null);
+  }
+});
+test("Hands: source identification, suppression, cancellation and exhausted MP", async () => {
+  for (const mode of ["source", "suppressed", "cancel", "zero", "removed"]) {
+    const ctx = context("skill-check", ["thievery"], ["action:disable-device"]);
+    ctx.actor = new Actor("hands-that-unweave-disaster");
+    if (mode === "source") ctx.actor.itemTypes.feat = [{
+      slug: "localized", sourceId: "Compendium.pf2e.feats.Item.ydE2WS8DAXLvhbDf"
+    }];
+    if (mode === "suppressed") ctx.actor.itemTypes.feat[0].suppressed = true;
+    if (mode === "zero") ctx.actor.points = 0;
+    driver = (dialog) => {
+      select(dialog);
+      if (mode === "removed") ctx.actor.itemTypes.feat = [];
+      if (mode === "cancel") dialog.close(); else dialog.submit();
+    };
+    const result = await Check.roll(new CheckModifier(), ctx);
+    assert.equal(result?.modifier ?? null,
+      mode === "source" ? 15 : ["cancel", "removed"].includes(mode) ? null : 7);
+    assert.equal(ctx.actor.points, mode === "source" ? 2 : mode === "zero" ? 0 : 3);
+  }
+});
 test("unchecked, toggled off and cancelled dialogs never charge MP", async () => {
   for (const mode of ["unchecked", "off", "cancel"]) {
     const ctx = context();

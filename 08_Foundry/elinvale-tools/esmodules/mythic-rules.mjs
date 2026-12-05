@@ -162,7 +162,7 @@ Hooks.on("createChatMessage", (message) => {
 Hooks.once("init", () => {
   game.settings.register(MODULE_ID, SETTING, {
     name: "Mythic: правила Элинваля",
-    hint: "Обычный переброс за 1 MP; обход Mythic Resilience; переключатели Ears That Hear the Truth и Arms That Cut the Waves перед броском. Требуется перезагрузка мира.",
+    hint: "Обычный переброс за 1 MP; обход Mythic Resilience; переключатели Ears That Hear the Truth, Arms That Cut the Waves и Hands That Unweave Disaster перед броском. Требуется перезагрузка мира.",
     scope: "world", config: true, restricted: true, type: Boolean, default: true, requiresReload: true
   });
 });

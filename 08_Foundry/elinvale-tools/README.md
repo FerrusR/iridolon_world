@@ -21,6 +21,8 @@ Item) — **только для GM** (`PLAYER: NONE`), чтобы не свет�
 
 Пак **gm-macros** («Элинваль — макросы ГМ», Macro, только GM) — макрос «Остановка времени».
 
+В **bestiary** также добавлен **Раймондо Аурелли** (`Compendium.elinvale-tools.bestiary.Actor.ElinRaimondo0001`): Veteran Noble 6 из PF2e 8.6.0, принятые мифические способности и одобренный токен с dynamic ring. PLAYER и TRUSTED имеют NONE, Actor — default ownership 0. Базовые числа и способности сохранены. Запас 3 MP отображается штатным ресурсом; MP, снятие состояния, Mythic Resistance 3 и условное лечение ведёт GM вручную. «Право на жизнь» даёт кликабельные конус 30 ft, DC 21 basic Fortitude, 4d6 void и лечение 12 HP; частота once per minute хранится на способности. Выкатка и проверка в игре — отдельный шаг.
+
 **Визуал боя у сердца** (код в `esmodules/`, выкатка `./scripts/deploy.sh --no-build`):
 - «Переполняющая сила» светит янтарём сама (правило `TokenLight`; заменяет свет токена, в т.ч. факел,
   пока висит эффект). `overflowing-power.mjs` вешает над токеном (правый верхний угол) янтарную руну JB2A (`Rune02Loop`,
@@ -48,11 +50,15 @@ Item) — **только для GM** (`PLAYER: NONE`), чтобы не свет�
 - Anathema и получение MP остаются под контролем GM.
 
 `esmodules/mythic-feats.mjs` добавляет в штатное окно модификаторов переключатели
-**Ears That Hear the Truth — 1 Mythic Point** и **Arms That Cut the Waves — 1 Mythic Point**.
+**Ears That Hear the Truth**, **Arms That Cut the Waves** и **Hands That Unweave Disaster** — за 1 Mythic Point.
 При наличии фита и хотя бы 1 MP окно открывается даже для быстрых бросков:
 
 - Ears: **Perception initiative** и действие **Sense Motive**.
 - Arms: действие **Swim** через Athletics.
+- Hands: **Grab an Edge** через Acrobatics (не Reflex save) и **Disable a Device**.
+  Для Disable a Device поддерживается и другой навык, если его допускает hazard.
+  Mythic proficiency позволяет пройти требование expert или выше; требование конкретного
+  hazard проверяет GM — модуль не меняет его карточку или базовый ранг навыка.
 
 Фит должен быть на листе персонажа. Переключатель по умолчанию выключен; при включении
 proficiency заменяется на `level + 10` только для этого броска. Остальные модификаторы,
@@ -61,8 +67,8 @@ DC, fortune/misfortune и скрытый режим сохраняются. По
 до завершения броска MP возвращается. Листы и proficiency персонажа не переписываются.
 Поддерживаются броски владельца и GM; штатный обработчик PF2e обновляет инициативу в tracker.
 
-Для Sense Motive и Swim запускай **соответствующее действие**, а не общий Perception
-или Athletics check: по общему броску невозможно определить применение фита.
+Для Sense Motive, Swim, Grab an Edge и Disable a Device запускай **соответствующее действие**,
+а не общий бросок навыка: по общему броску невозможно определить применение фита.
 Для инициативы через Stealth переключателя Ears нет. Продление дыхания из Arms на
 10 раундов остаётся ручным применением за 1 MP; этот эффект не требует броска.
 
@@ -75,7 +81,8 @@ DC, fortune/misfortune и скрытый режим сохраняются. По
 Локальные проверки: `node --test scripts/test-mythic-rules.mjs scripts/test-mythic-feats.mjs`.
 После выкатки проверить в игре как GM и игроком: обычный Strike с MAP, flat check,
 Rewrite Fate для skill/save, save NPC с Resilience от мифического и немифического caster.
-Также: Ears для Perception initiative и secret Sense Motive, Arms для Swim, отмену окна,
+Также: Ears для Perception initiative и secret Sense Motive, Arms для Swim,
+Hands для Acrobatics Grab an Edge и Disable a Device (включая hazard с требованием expert+), отмену окна,
 выключение переключателя и недоступность этих опций для других checks.
 Выкатка скрипта: `./scripts/deploy.sh --no-build`, затем обновить страницы всех клиентов.
 
