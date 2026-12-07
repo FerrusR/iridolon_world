@@ -1,0 +1,9 @@
+{
+  "_id": "ElinManorWalls01",
+  "name": "Особняк — проба стен (FirstFloor)",
+  "type": "script",
+  "img": "icons/environment/settlement/house-manor.webp",
+  "scope": "global",
+  "command": "if (!game.user.isGM) return ui.notifications.warn(\"Только для GM.\");\nconst { runTrial } = await import(\"/modules/elinvale-tools/esmodules/manor-walls.mjs\");\nawait runTrial();",
+  "ownership": { "default": 0 }
+}

@@ -1,0 +1,239 @@
+{
+    "_id": "ElinRomulBelt001",
+    "name": "Пояс Ромула",
+    "type": "hazard",
+    "img": "icons/weapons/thrown/bomb-fuse-black.webp",
+    "ownership": {
+        "default": 0
+    },
+    "folder": null,
+    "items": [
+        {
+            "_id": "RomulBeltFrag001",
+            "name": "Осколочная граната",
+            "type": "action",
+            "img": "systems/pf2e/icons/actions/Passive.webp",
+            "system": {
+                "actionType": {
+                    "value": "passive"
+                },
+                "actions": {
+                    "value": null
+                },
+                "category": "offensive",
+                "description": {
+                    "value": "<p>@Template[burst|distance:10], @Damage[4d6[piercing]], @Check[reflex|dc:22|basic]. При Critical Failure также @Damage[1d4[persistent,bleed]]. Взрыв задевает всех в области, включая Ромула.</p>"
+                },
+                "publication": {
+                    "title": "Бестиарий Элинваля",
+                    "license": "ORC",
+                    "remaster": true
+                },
+                "rules": [],
+                "slug": null,
+                "traits": {
+                    "value": []
+                }
+            },
+            "effects": [],
+            "sort": 100000
+        },
+        {
+            "_id": "RomulBeltFlash01",
+            "name": "Слепящая граната",
+            "type": "action",
+            "img": "systems/pf2e/icons/actions/Passive.webp",
+            "system": {
+                "actionType": {
+                    "value": "passive"
+                },
+                "actions": {
+                    "value": null
+                },
+                "category": "offensive",
+                "description": {
+                    "value": "<p>@Template[burst|distance:20], @Check[fortitude|dc:22]. Critical Success: нет эффекта. Success: dazzled на 1 раунд. Failure: blinded на 1 раунд. Critical Failure: blinded на 1 раунд, затем dazzled на 1 минуту. Ромул знает момент вспышки и не получает её эффект.</p><p>«1 раунд» — до начала следующего хода пояса.</p>"
+                },
+                "publication": {
+                    "title": "Бестиарий Элинваля",
+                    "license": "ORC",
+                    "remaster": true
+                },
+                "rules": [],
+                "slug": null,
+                "traits": {
+                    "value": []
+                }
+            },
+            "effects": [],
+            "sort": 200000
+        },
+        {
+            "_id": "RomulBeltSmoke01",
+            "name": "Дымовая граната",
+            "type": "action",
+            "img": "systems/pf2e/icons/actions/Passive.webp",
+            "system": {
+                "actionType": {
+                    "value": "passive"
+                },
+                "actions": {
+                    "value": null
+                },
+                "category": "offensive",
+                "description": {
+                    "value": "<p>@Template[burst|distance:20] дыма на 1 минуту. Существа в дыму concealed; существа по другую сторону дыма также concealed. Дым мешает и Ромулу, не даёт автоматического hidden или undetected. Hide и Sneak используют обычные правила. Спасброска нет.</p>"
+                },
+                "publication": {
+                    "title": "Бестиарий Элинваля",
+                    "license": "ORC",
+                    "remaster": true
+                },
+                "rules": [],
+                "slug": null,
+                "traits": {
+                    "value": []
+                }
+            },
+            "effects": [],
+            "sort": 300000
+        },
+        {
+            "_id": "RomulGrenadeOps1",
+            "name": "Действия с гранатой",
+            "type": "action",
+            "img": "systems/pf2e/icons/actions/Passive.webp",
+            "system": {
+                "actionType": {
+                    "value": "passive"
+                },
+                "actions": {
+                    "value": null
+                },
+                "category": "interaction",
+                "description": {
+                    "value": "<p>Из клетки гранаты или соседней:</p><ul><li><strong>Откинуть ◆ (manipulate):</strong> @Check[athletics|dc:20|traits:manipulate]. Critical Success: до 30 feet в выбранную сторону; Success: до 15 feet; Failure: граната остаётся; Critical Failure: падает в клетку действовавшего. Фитиль не сбрасывается.</li><li><strong>Обезвредить ◆◆ (manipulate):</strong> @Check[thievery|dc:18|traits:manipulate] или @Check[crafting|dc:18|traits:manipulate]. Critical Success: обезврежена и пригодна для повторного использования с тем же фитилём; Success: обезврежена; Failure: нет эффекта; Critical Failure: немедленный взрыв, убрать маркер, повторно не взрывать.</li><li><strong>Накрыть собой ◆:</strong> Drop Prone в клетке гранаты. При взрыве только накрывший получает эффект с результатом Failure (не Critical Failure); остальные не получают. Для дымовой не применяется.</li><li><strong>Уйти:</strong> покинуть область до взрыва.</li></ul>"
+                },
+                "publication": {
+                    "title": "Бестиарий Элинваля",
+                    "license": "ORC",
+                    "remaster": true
+                },
+                "rules": [],
+                "slug": null,
+                "traits": {
+                    "value": []
+                }
+            },
+            "effects": [],
+            "sort": 400000
+        },
+        {
+            "_id": "RomulDisable0001",
+            "name": "Отключить пояс",
+            "type": "action",
+            "img": "systems/pf2e/icons/actions/TwoActions.webp",
+            "system": {
+                "actionType": {
+                    "value": "action"
+                },
+                "actions": {
+                    "value": 2
+                },
+                "category": "interaction",
+                "description": {
+                    "value": "<p><strong>Отключить подачу гранат ◆◆ (manipulate, trained):</strong> находясь рядом с Ромулом, @Check[thievery|dc:22|traits:manipulate] или @Check[crafting|dc:22|traits:manipulate]. Нужно суммарно два успеха; Critical Success считается за два. Failure не даёт прогресса; Critical Failure также снимает один накопленный успех (минимум 0). Отключение прекращает новые броски, уже брошенные гранаты остаются.</p><p>Пояс — надетое снаряжение, не отдельная цель для Strike. Лишение Ромула пояса при пленении, бессознательном состоянии или другом подходящем плане разрешает GM.</p>"
+                },
+                "publication": {
+                    "title": "Бестиарий Элинваля",
+                    "license": "ORC",
+                    "remaster": true
+                },
+                "rules": [],
+                "slug": null,
+                "traits": {
+                    "value": [
+                        "manipulate"
+                    ]
+                }
+            },
+            "effects": [],
+            "sort": 500000
+        }
+    ],
+    "system": {
+        "attributes": {
+            "ac": {
+                "value": 10
+            },
+            "emitsSound": "encounter",
+            "hardness": 0,
+            "hasHealth": false,
+            "hp": {
+                "details": "Надетое снаряжение Ромула; отдельно не атакуется.",
+                "max": 0,
+                "temp": 0,
+                "value": 0
+            },
+            "stealth": {
+                "value": 12,
+                "details": "Очевиден. Только initiative, не обнаружение."
+            }
+        },
+        "details": {
+            "description": "<p>Complex alchemical hazard L4. Носитель — @UUID[Compendium.elinvale-tools.bestiary.Actor.ElinRomulScuro01]{Ромул Скуро}. Пояс с гранатами; фитиль и цветная обмотка открыто показывают тип. Отдельный ход — абстракция бросков Ромула между выстрелами.</p><p><strong>Запас:</strong> 2 осколочные, 1 слепящая, 1 дымовая. У каждой фитиль до следующего хода пояса.</p>",
+            "disable": "<p><strong>Отключить подачу гранат ◆◆ (manipulate, trained):</strong> находясь рядом с Ромулом, @Check[thievery|dc:22|traits:manipulate] или @Check[crafting|dc:22|traits:manipulate]. Нужно суммарно два успеха; Critical Success считается за два. Failure не даёт прогресса; Critical Failure также снимает один накопленный успех (минимум 0). Отключение прекращает новые броски, уже брошенные гранаты остаются.</p><p>Пояс — надетое снаряжение, не отдельная цель для Strike. Лишение Ромула пояса при пленении, бессознательном состоянии или другом подходящем плане разрешает GM.</p><p>Из клетки гранаты или соседней:</p><ul><li><strong>Откинуть ◆ (manipulate):</strong> @Check[athletics|dc:20|traits:manipulate]. Critical Success: до 30 feet в выбранную сторону; Success: до 15 feet; Failure: граната остаётся; Critical Failure: падает в клетку действовавшего. Фитиль не сбрасывается.</li><li><strong>Обезвредить ◆◆ (manipulate):</strong> @Check[thievery|dc:18|traits:manipulate] или @Check[crafting|dc:18|traits:manipulate]. Critical Success: обезврежена и пригодна для повторного использования с тем же фитилём; Success: обезврежена; Failure: нет эффекта; Critical Failure: немедленный взрыв, убрать маркер, повторно не взрывать.</li><li><strong>Накрыть собой ◆:</strong> Drop Prone в клетке гранаты. При взрыве только накрывший получает эффект с результатом Failure (не Critical Failure); остальные не получают. Для дымовой не применяется.</li><li><strong>Уйти:</strong> покинуть область до взрыва.</li></ul>",
+            "isComplex": true,
+            "level": {
+                "value": 4
+            },
+            "publication": {
+                "title": "Бестиарий Элинваля",
+                "license": "ORC",
+                "remaster": true
+            },
+            "reset": "<p>Сам не восстанавливается. До новой встречи GM пополняет фактический запас. Повторное перетаскивание актора не создаёт дополнительные гранаты в текущем бою.</p>",
+            "routine": "<p>(1 action) Сначала взрываются все оставшиеся гранаты, брошенные на предыдущем ходу пояса. Убрать каждый взорвавшийся маркер.</p><p>Затем, если Ромул в сознании, способен действовать, видит место броска, пояс не отключён и запас не исчерпан: граната выбранного оставшегося типа падает в клетку в пределах 30 feet от Ромула с line of effect. Не требует attack roll или отдельного действия Ромула. Поставить маркер с типом и уменьшить запас этого типа на один.</p><p>Первый ход только бросает гранату. Каждый участник получает один ход до её взрыва при неизменной инициативе; Delay и Ready разрешаются по обычным правилам. Пояс действует на своей инициативе Stealth +12. При Posse’s Edge вручную +1, если среди врагов есть добыча.</p><p><strong>Остановка:</strong> 4 гранаты закончились, пояс отключён, Ромул без сознания, мёртв, ушёл или не способен действовать — новых бросков нет. Уже брошенные гранаты взрываются на следующем ходу пояса, даже если Ромул выбыл. Не убирать hazard из tracker до разрешения последнего маркера. Расход и маркеры ведёт GM.</p>"
+        },
+        "saves": {
+            "fortitude": {
+                "value": 0,
+                "saveDetail": ""
+            },
+            "reflex": {
+                "value": 0,
+                "saveDetail": ""
+            },
+            "will": {
+                "value": 0,
+                "saveDetail": ""
+            }
+        },
+        "traits": {
+            "rarity": "unique",
+            "size": {
+                "value": "med"
+            },
+            "value": [
+                "alchemical"
+            ]
+        },
+        "statusEffects": []
+    },
+    "effects": [],
+    "prototypeToken": {
+        "name": "Пояс Ромула",
+        "actorLink": true,
+        "displayName": 0,
+        "displayBars": 0,
+        "disposition": -1,
+        "width": 1,
+        "height": 1,
+        "texture": {
+            "src": "icons/weapons/thrown/bomb-fuse-black.webp"
+        },
+        "ring": {
+            "enabled": false
+        }
+    }
+}

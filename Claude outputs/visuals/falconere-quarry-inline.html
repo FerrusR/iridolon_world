@@ -1,0 +1,94 @@
+<div id="falconere-quarry-v1">
+  <div class="viz-row">
+    <button type="button" class="btn" data-view="section" aria-pressed="true">Разрез склона</button>
+    <button type="button" class="btn" data-view="plan" aria-pressed="false">Вид сверху</button>
+  </div>
+  <div class="text-small text-muted fq-note">Предложение · схема без масштаба</div>
+  <svg class="fq-drawing" role="img" aria-labelledby="fq-title fq-desc"></svg>
+</div>
+<style>
+  #falconere-quarry-v1 { color:var(--foreground, CanvasText); }
+  #falconere-quarry-v1 .fq-note { margin-top:calc(var(--font-size-base, 14px) * .75); }
+  #falconere-quarry-v1 .fq-drawing { display:block; width:100%; height:370px; }
+  #falconere-quarry-v1 .fq-drawing text { fill:var(--foreground, CanvasText); font-family:inherit; font-size:var(--font-size-base, 14px); }
+  #falconere-quarry-v1 .fq-drawing .fq-secondary { fill:var(--muted-foreground, GrayText); }
+  #falconere-quarry-v1 .fq-drawing .fq-ground { fill:color-mix(in srgb,var(--foreground, CanvasText) 6%,var(--background, Canvas)); stroke:color-mix(in srgb,var(--foreground, CanvasText) 45%,var(--background, Canvas)); }
+  #falconere-quarry-v1 .fq-drawing .fq-stone { fill:var(--background, Canvas); stroke:color-mix(in srgb,var(--foreground, CanvasText) 65%,var(--background, Canvas)); }
+  #falconere-quarry-v1 .fq-drawing .fq-rule { fill:none; stroke:color-mix(in srgb,var(--foreground, CanvasText) 30%,var(--background, Canvas)); }
+  #falconere-quarry-v1 .fq-drawing .fq-road { fill:none; stroke:color-mix(in srgb,var(--foreground, CanvasText) 60%,var(--background, Canvas)); stroke-width:3; }
+  #falconere-quarry-v1 .fq-drawing .fq-tunnel { fill:none; stroke:var(--viz-series-1, LinkText); stroke-width:2; stroke-dasharray:6 4; }
+  #falconere-quarry-v1 .fq-drawing path,
+  #falconere-quarry-v1 .fq-drawing rect,
+  #falconere-quarry-v1 .fq-drawing circle { vector-effect:non-scaling-stroke; stroke-linejoin:round; }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('falconere-quarry-v1');
+  const svg = root.querySelector('.fq-drawing');
+  const buttons = [...root.querySelectorAll('[data-view]')];
+  let view = window.openai?.widgetState?.privateContent?.view === 'plan' ? 'plan' : 'section';
+  function draw() {
+    const w = Math.max(280, root.getBoundingClientRect().width);
+    const compact = w < 500;
+    svg.setAttribute('viewBox', `0 0 ${w} 370`);
+    const t = (x,y,lines,anchor='start',secondary=false) => `<text x="${x*w/1000}" y="${y}" text-anchor="${anchor}"${secondary?' class="fq-secondary"':''}>${lines.map((s,i)=>`<tspan x="${x*w/1000}" dy="${i?18:0}">${s}</tspan>`).join('')}</text>`;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    const title = '<title id="fq-title">Фальконере и старая каменоломня</title>';
+    if (view === 'section') {
+      svg.innerHTML = title + '<desc id="fq-desc">Замок стоит на целой скале. Каменоломня ниже и сбоку, вне стен. Из её штольни боковой ход идёт к лестнице в старые погреба; он не ведёт прямо к Амаранте.</desc>' +
+      `<g transform="scale(${w/1000},1)">
+        <path class="fq-ground" d="M5 304 L120 265 H280 V215 L430 175 L540 132 H910 L995 231 V350 H5 Z"/>
+        <path class="fq-rule" d="M42 320 L145 289 H240 M310 282 H410 M500 310 H950 M360 197 L445 167 M835 265 H970 M535 211 H630"/>
+        <path class="fq-stone" d="M600 132 V91 H620 V73 H637 V84 H655 V73 H672 V91 H825 V73 H842 V84 H860 V73 H880 V132 Z"/>
+        <path class="fq-rule" d="M682 132 V101 H808 V132 M610 106 H632 V118 H610 M843 106 H864 V118 H843"/>
+        <path class="fq-stone" d="M660 143 H800 V175 H705 V185 H660 Z"/>
+        <path d="M280 239 H521 L687 175" fill="none" stroke="var(--background, Canvas)" stroke-width="12"/>
+        <path class="fq-rule" d="M280 232 H520 L680 170 M280 246 H522 L695 180"/>
+        <path class="fq-tunnel" d="M282 239 H521 L687 175"/>
+        <path class="fq-rule" d="M542 228 H555 V222 H570 V216 H585 V210 H600 V204 H615 V198 H630 V192 H645 V186 H660"/>
+        <path class="fq-rule" d="M280 231 H220 V196 M456 246 V279 M802 159 H940 V185 M710 77 V54"/>
+      </g>` +
+      t(710,38,['Фальконере'],'middle') +
+      t(30,174,['Вход', 'в штольню']) +
+      t(947,204,compact?['Старые','погреба']:['Старые погреба'],'end') +
+      t(450,299,['Боковой ход','и лестница'],'middle') +
+      t(28,344,compact?['Каменоломня']:['Открытая каменоломня']) +
+      (!compact?t(965,340,['Целая скала под замком'],'end',true):'');
+    } else {
+      svg.innerHTML = title + '<desc id="fq-desc">Замок на конце отрога. Главная дорога подходит справа по гребню, Козья калитка открывается к узкой тропе слева. Заброшенная каменоломня находится ниже на боковом склоне и имеет отдельную старую дорогу. Пунктиром показан подземный ход к погребам.</desc>' +
+      `<g transform="scale(${w/1000},1)">
+        <path class="fq-rule" d="M260 193 Q252 73 520 35 Q805 -5 925 65 Q1017 155 922 265 Q790 354 430 355 Q160 348 60 296"/>
+        <path class="fq-rule" d="M340 192 Q319 101 551 65 Q782 28 865 89 Q940 165 853 237 Q701 314 463 318"/>
+        <path class="fq-ground" d="M485 100 L620 67 L818 88 L885 152 L826 223 L597 235 L470 185 Z"/>
+        <path class="fq-stone" d="M519 111 L624 87 L800 105 L860 156 L803 205 L601 217 L495 179 Z"/>
+        <path class="fq-stone" d="M605 113 H749 V155 H605 Z M771 123 H818 V155 H771 Z M619 176 H767 V196 H619 Z"/>
+        <circle class="fq-stone" cx="519" cy="111" r="13"/>
+        <circle class="fq-stone" cx="800" cy="105" r="13"/>
+        <circle class="fq-stone" cx="803" cy="205" r="13"/>
+        <path class="fq-road" d="M839 183 Q960 221 930 268 Q900 310 989 350"/>
+        <path class="fq-rule" d="M501 164 Q365 149 380 83 Q388 58 332 33"/>
+        <path class="fq-ground" d="M50 253 Q80 231 192 229 L279 255 L260 293 H84 Z"/>
+        <path class="fq-rule" d="M80 253 L184 248 L250 265 M95 268 L191 265 L241 278"/>
+        <path class="fq-tunnel" d="M260 267 L448 226 L614 154"/>
+        <path class="fq-rule" d="M85 284 Q25 304 35 352 M678 115 V47 M380 105 H240 V89 M910 255 H975 V280"/>
+      </g>` +
+      t(678,30,['Фальконере'],'middle') +
+      t(24,65,compact?['Козья','калитка']:['Козья калитка']) +
+      t(20,323,['Каменоломня']) +
+      t(500,282,compact?['Ход к','погребам']:['Подземный ход','к погребам'],'middle') +
+      t(985,300,compact?['Главная','дорога']:['Главные ворота','и дорога'],'end');
+    }
+  }
+  buttons.forEach(b => b.addEventListener('click', () => {
+    view = b.dataset.view;
+    draw();
+    window.openai?.setWidgetState?.({privateContent:{view},modelContent:null})?.catch(()=>{});
+  }));
+  window.addEventListener('openai:set_globals', event => {
+    const next = event.detail?.globals?.widgetState?.privateContent?.view;
+    if (next === 'plan' || next === 'section') { view=next; draw(); }
+  });
+  new ResizeObserver(draw).observe(root);
+  draw();
+})();
+</script>

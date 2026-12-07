@@ -13,15 +13,30 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "05_Campaign/Арка 1/Глава 4 - ловушки Бруно.md",
+                "file": "00_Meta/Closed_Questions.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Глава 4 - ловушки Бруно"
+              "title": "Closed_Questions"
+            }
+          },
+          {
+            "id": "fb33c9220db557f4",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "05_Campaign/Арка 1/Глава 4 - город под бароном.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Глава 4 - город под бароном"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -55,7 +70,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "Чезаре",
+                "query": "Ансельмо",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -189,9 +204,21 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "ff7b01f9c2ef6a55",
+  "active": "fb33c9220db557f4",
   "lastOpenFiles": [
+    "05_Campaign/Sessions/Session_07.md",
+    "04_NPCs/Ансельмо Лукри.md",
+    "00_Meta/Closed_Questions.md",
     "05_Campaign/Арка 1/Глава 4 - город под бароном.md",
+    "05_Campaign/Session_TODOs.md",
+    "Claude outputs/visuals/falconere-quarry.html",
+    "Claude outputs/visuals",
+    "05_Campaign/Арка 1/Глава 4 - барон и гвардия.md",
+    "08_Foundry/elinvale-tools/scripts/test-manor-walls.mjs",
+    "Claude outputs/Подготовка — Сессия 7.md",
+    "05_Campaign/Арка 1/Глава 4 - побеги со склада и виллы.md",
+    "05_Campaign/Арка 1/Глава 4 - проникновение в особняк Бьянки.md",
+    "05_Campaign/Арка 1/Глава 4 - ловушки Бруно.md",
     "05_Campaign/Sessions/Session_06.md",
     "08_Foundry/journal-snippets/chapter-4/README.md",
     "08_Foundry/journal-snippets/chapter-4/04-lucri.html",
@@ -200,7 +227,6 @@
     "08_Foundry/journal-snippets/chapter-4/01-jail.html",
     "08_Foundry/journal-snippets/chapter-4",
     "08_Foundry/journal-snippets",
-    "05_Campaign/Session_TODOs.md",
     "99_Sketches/tokens/Гвардеец Фальконере (живой).webp",
     "99_Sketches/tokens/гвардеец.png",
     "99_Sketches/tokens/subject_v1.png",
@@ -214,29 +240,18 @@
     "99_Sketches/tokens/_work/cornelia_bilanci/cornelia_v1.png",
     "99_Sketches/tokens/_work/cornelia_bilanci",
     "99_Sketches/tokens/_work/spinning-blade-pillar/GEN_PARAMS.md",
-    "99_Sketches/tokens/_work/spinning-blade-pillar",
     "99_Sketches/tokens/_work/lucri/GEN_PARAMS.md",
     "99_Sketches/tokens/_work/kruski/GEN_PARAMS.md",
-    "99_Sketches/tokens/_work/lucri",
-    "99_Sketches/tokens/_work/kruski",
     "05_Campaign/Арка 1/_Index.md",
     "99_Sketches/Карта — Солёные марши.md",
     "Claude outputs/Бруно — ловушки.md",
-    "05_Campaign/Арка 1/Глава 4 - ловушки Бруно.md",
     "05_Campaign/Арка 1/Глава 4 - логово Бруно.md",
-    "05_Campaign/Арка 1/Глава 4 - барон и гвардия.md",
-    "05_Campaign/Арка 1/Глава 4 - побеги со склада и виллы.md",
     "99_Sketches/tokens/_work/bruno_liscio/GEN_PARAMS.md",
     "99_Sketches/tokens/_work/falconere_guard_living/GEN_PARAMS.md",
     "99_Sketches/tokens/_work/raimondo/GEN_PARAMS.md",
     "99_Sketches/tokens/_work/luciano/GEN_PARAMS.md",
     "Claude outputs/Бруно — бой и комната.md",
     "Claude outputs/Подготовка — Сессия 6.md",
-    "05_Campaign/Transcripts/Session_05_transcript.md",
-    "05_Campaign/Sessions/Session_05.md",
-    "05_Campaign/Арка 1/Глава 4 - проникновение в особняк Бьянки.md",
-    "02_Regions/Сольмаре.md",
-    "04_NPCs/Чезаре Гальярди.md",
     "Untitled.canvas",
     "Claude outputs/Глава 4 — мастерская доска.canvas",
     "05_Campaign/Доска кампании.canvas",

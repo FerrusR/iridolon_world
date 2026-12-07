@@ -1,0 +1,9 @@
+{
+  "_id": "ElinManorFull001",
+  "name": "Особняк — весь этаж (FirstFloor)",
+  "type": "script",
+  "img": "icons/environment/settlement/house-manor.webp",
+  "scope": "global",
+  "command": "if (!game.user.isGM) return ui.notifications.warn(\"Только для GM.\");\nconst { runFull } = await import(\"/modules/elinvale-tools/esmodules/manor-walls.mjs\");\nawait runFull();",
+  "ownership": { "default": 0 }
+}
